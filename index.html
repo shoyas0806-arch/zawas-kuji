@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#173c2b">
+<title>ZAWA‘S KUJI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
+:root{--silver:#e6e0d6;--red:#9d1023;--dark:#070608}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;display:flex;justify-content:center;align-items:center;overflow-x:hidden;color:#f5f0e8;background:
+radial-gradient(ellipse at 50% 18%,#4a1a24 0,#1b1016 34%,#070608 78%),
+linear-gradient(135deg,#070608,#1a1116);font-family:Georgia,serif}
+body:before{content:"";position:fixed;inset:8px;border:2px solid #c9c2b7;box-shadow:inset 0 0 30px #e8d9c522,0 0 18px #d8c9b322;pointer-events:none;z-index:1}
+body:after{content:"✠";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-size:min(145vw,920px);line-height:1;color:#e8e0d5;opacity:.14;text-shadow:0 0 8px #fff,0 0 32px #e8d9c5,0 0 100px #b10f2c;pointer-events:none;z-index:0}
+.snowfall{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-12vh;color:#fff;user-select:none;opacity:.9;text-shadow:0 0 7px #fff,0 0 18px #dce8ff,0 0 28px #fff;animation-name:fall,drift;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite}
+@keyframes fall{to{transform:translateY(125vh) rotate(540deg)}}
+@keyframes drift{0%,100%{margin-left:-35px}50%{margin-left:35px}}
+main{width:min(100%,480px);text-align:center;position:relative;z-index:2}
+.snow{font-size:28px;letter-spacing:12px;color:#fff;text-shadow:0 0 12px #fff,0 0 24px #d7d2c9;margin:2px 0 8px}
+.crest{font-size:52px;line-height:1;color:#e8e1d7;text-shadow:0 0 10px #fff,0 0 26px #fff,0 0 44px #a20d25;margin:0 auto 2px}
+h1{font-family:'UnifrakturMaguntia','Old English Text MT','Cloister Black',serif;font-weight:400;font-size:clamp(58px,15vw,88px);line-height:.95;letter-spacing:1px;margin:0 auto 8px;padding:4px 0 10px;color:#f7f2e9;background:linear-gradient(180deg,#fff 0%,#eee7dc 28%,#aaa49b 48%,#fff 60%,#77716c 78%,#f6eee2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #21060c) drop-shadow(0 0 12px #fff8) drop-shadow(0 0 25px #a90d2a)}
+.title-rule{font-size:28px;letter-spacing:18px;color:#e7dfd4;text-shadow:0 0 12px #fff,0 0 25px #c00;margin:0 0 8px}
+.sub{margin:0 0 18px;color:#f2e9df;font-size:15px;letter-spacing:3px;text-shadow:0 0 10px #fff5}
+.panel{position:relative;border:2px solid #d7d0c5;background:linear-gradient(145deg,#35131c 0%,#171014 45%,#080709 100%);border-radius:4px;padding:24px 18px;box-shadow:0 18px 60px #000e,0 0 28px #c7b6a533,inset 0 0 0 5px #ffffff0b,inset 0 0 0 8px #b8a99b33}
+.panel:before,.panel:after{content:"✠";position:absolute;color:#e5ded3;font-size:24px;top:7px;text-shadow:0 0 12px #fff}
+.panel:before{left:10px}.panel:after{right:10px}
+.instruction{display:block;width:100%;font-size:clamp(12px,3.7vw,16px);line-height:1.35;white-space:nowrap;letter-spacing:0;margin:0 0 14px;color:#fff4e9;text-align:center}
+.box-area{height:210px;display:flex;align-items:center;justify-content:center;position:relative;perspective:700px}
+.gift{width:190px;height:140px;position:relative;transform-style:preserve-3d;transition:transform .5s;filter:drop-shadow(0 13px 15px #000)}
+.gift-body{position:absolute;bottom:0;width:190px;height:118px;background:linear-gradient(135deg,#c52a40,#650b1c 75%);border:3px solid #e8dfd2;border-radius:2px;box-shadow:inset 0 0 0 4px #ffffff19}
+.gift-body:before{content:"";position:absolute;left:78px;top:0;width:30px;height:100%;background:linear-gradient(90deg,#8d8984,#fff8e9,#aaa39a)}
+.lid{position:absolute;top:12px;left:-9px;width:208px;height:30px;background:linear-gradient(90deg,#c52a40,#690c1d);border:3px solid #e8dfd2;border-radius:2px;z-index:2;transform-origin:left center;transition:transform .7s}
+.bow{position:absolute;top:-12px;left:76px;width:40px;height:27px;border:6px solid #e7dfd3;border-radius:50% 50% 0 50%;transform:rotate(25deg);z-index:3}
+.bow:after{content:"";position:absolute;width:40px;height:27px;border:6px solid #e7dfd3;border-radius:50% 50% 50% 0;left:15px;top:-7px;transform:rotate(-50deg)}
+.gift.open .lid{transform:rotate(-48deg) translate(-12px,-23px)}
+.gift.drawing{animation:boxRattle .12s linear 6}
+@keyframes boxRattle{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-7px) rotate(-2deg)}75%{transform:translateX(7px) rotate(2deg)}}
+.ticket{position:absolute;z-index:4;left:50%;bottom:48px;width:76px;height:105px;transform:translate(-50%,35px) scale(.3);opacity:0;
+background:linear-gradient(135deg,#fffdf5,#c9c4bb);border:2px solid #8f1728;border-radius:3px;
+box-shadow:0 0 15px #fff,0 0 30px #d6c9b6;color:#70101e;font-family:Georgia,serif;font-size:30px;font-weight:bold;
+display:flex;align-items:center;justify-content:center;text-shadow:0 1px 0 #fff}
+.gift.ticket-out .ticket{animation:ticketRise 1.15s cubic-bezier(.17,.84,.32,1.25) forwards}
+@keyframes ticketRise{0%{opacity:0;transform:translate(-50%,35px) scale(.3) rotate(-12deg)}
+35%{opacity:1;transform:translate(-50%,-65px) scale(1.12) rotate(8deg)}
+70%{opacity:1;transform:translate(-50%,-115px) scale(1) rotate(-5deg)}
+100%{opacity:0;transform:translate(-50%,-165px) scale(.85) rotate(0)}}
+.gift.open{transform:translateY(4px) scale(1.03)}
+.spark{position:absolute;color:#fff;font-size:28px;opacity:0;animation:spark 1s ease-out;text-shadow:0 0 12px #fff}
+@keyframes spark{0%{opacity:0;transform:scale(.3) translateY(20px)}40%{opacity:1}100%{opacity:0;transform:scale(1.5) translateY(-55px)}}
+button{border:2px solid #eee5d8;border-radius:2px;background:linear-gradient(180deg,#d22b45 0%,#9d1027 48%,#4d0714 100%);color:#fff;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:26px;letter-spacing:2px;padding:15px 26px;width:100%;max-width:300px;box-shadow:0 5px 0 #31070d,0 0 22px #b60d2c88,0 12px 25px #0009;cursor:pointer;margin-top:8px;text-shadow:0 2px 4px #000}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #31070d}
+button:disabled{opacity:.5;cursor:default;transform:none}
+.count{margin:18px 0 0;font-size:14px;color:#eee4d8;letter-spacing:2px}
+.count strong{color:#fff;font-size:25px;text-shadow:0 0 12px #fff}
+.result{display:none;margin:18px auto 4px;padding:20px 12px;border:2px solid #e2d9ce;border-radius:3px;background:linear-gradient(145deg,#591421,#120b10 70%);animation:reveal .55s ease-out;box-shadow:inset 0 0 0 4px #ffffff0a,0 0 25px #b60d2c55}
+@keyframes reveal{from{opacity:0;transform:translateY(22px) scale(.75);filter:brightness(2)}to{opacity:1;transform:none;filter:brightness(1)}}
+.result.celebrate{animation:reveal .75s cubic-bezier(.16,1,.3,1),resultGlow 1.2s ease-out}
+@keyframes resultGlow{0%{box-shadow:0 0 0 #fff0,inset 0 0 0 4px #ffffff0a}45%{box-shadow:0 0 55px #fff,0 0 90px #b60d2c,inset 0 0 30px #fff5}100%{box-shadow:inset 0 0 0 4px #ffffff0a,0 0 25px #b60d2c55}}
+.result .label{font-size:12px;letter-spacing:5px;color:#d9cfc3}
+.result .prize{font-family:'UnifrakturMaguntia',Georgia,serif;font-size:clamp(48px,13vw,66px);font-weight:900;color:#fff;margin:7px 0;text-shadow:0 0 10px #fff,0 0 24px #f3d8d8aa,0 3px 12px #000}
+.result .message{font-size:14px;color:#f0e4da}
+.done{display:none;font-size:18px;color:#fff;margin:20px 0 0;font-weight:700;text-shadow:0 0 12px #fff}
+.reset{display:none;background:transparent;color:#eee4d8;border:1px solid #c8bdb0;box-shadow:none;font-size:16px;padding:10px 18px;width:auto;margin-top:16px}
+footer{font-size:11px;color:#d1c5b9;margin-top:18px;letter-spacing:2px;text-shadow:0 0 8px #fff5}
+@media(max-width:360px){h1{font-size:54px}.panel{padding:22px 12px}}
+</style>
+</head>
+<body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+<main>
+  <div class="snow">✠　❄　✧　❄　✠</div>
+  <div class="crest">✠</div><h1>ZAWA‘S KUJI</h1><div class="title-rule">✦　✠　✦</div>
+  <p class="sub">✠　参加条件：可愛い嫁　✠</p>
+  <section class="panel">
+    <p class="instruction" id="instruction">箱の中から運命のくじを1枚引こう！</p>
+    <div class="box-area">
+      <div class="gift" id="gift" aria-label="クリスマスのくじ箱">
+        <div class="lid"></div><div class="bow"></div><div class="gift-body"></div><div class="ticket" id="ticket">？</div>
+      </div>
+      <span class="spark" style="left:12%;top:20%">✦</span>
+      <span class="spark" style="right:12%;top:15%">✧</span><span class="spark" style="left:25%;top:5%">❄</span><span class="spark" style="right:25%;top:8%">✦</span>
+    </div>
+    <button id="draw" type="button" onclick="drawLot()">🎁　くじを引く</button>
+    <div class="result" id="result" aria-live="polite">
+      <div class="label">YOUR RESULT</div>
+      <div class="prize" id="prize"></div>
+      <div class="message" id="message"></div>
+    </div>
+    <p class="count">残りのくじ　<strong id="remaining">4</strong> 本</p>
+    <p class="done" id="done">🎄 すべてのくじを引き終わりました！ 🎄</p>
+    <button class="reset" id="reset" type="button" onclick="resetLots()">最初からやり直す</button>
+  </section>
+  <footer>MERRY CHRISTMAS　✠　S.Y. SPECIAL EDITION</footer>
+</main>
+<script>
+(() => {
+  const originalLots = ["A賞", "B賞", "C賞", "ハズレ"];
+  let lots = [...originalLots];
+  let busy = false;
+
+  const el = id => document.getElementById(id);
+  const drawButton = el("draw");
+  const resetButton = el("reset");
+  const gift = el("gift");
+  const result = el("result");
+  const prize = el("prize");
+  const message = el("message");
+  const remaining = el("remaining");
+  const instruction = el("instruction");
+  const done = el("done");
+  const sparks = document.querySelectorAll(".spark");
+
+  window.drawLot = function () {
+    if (busy || lots.length === 0) return;
+    busy = true;
+    drawButton.disabled = true;
+    result.style.display = "none";
+    result.classList.remove("celebrate");
+    instruction.textContent = "くじを選んでいます……";
+    gift.classList.remove("open", "drawing", "ticket-out");
+    void gift.offsetWidth;
+    gift.classList.add("drawing");
+
+    window.setTimeout(() => {
+      const pickedIndex = Math.floor(Math.random() * lots.length);
+      const picked = lots.splice(pickedIndex, 1)[0];
+
+      gift.classList.remove("drawing");
+      gift.classList.add("open", "ticket-out");
+      const ticket = el("ticket");
+      if (ticket) ticket.textContent = "？";
+
+      sparks.forEach((spark, i) => {
+        spark.style.animation = "none";
+        void spark.offsetWidth;
+        spark.style.animation = `spark 1.2s ease-out ${i * 0.1}s`;
+      });
+
+      window.setTimeout(() => {
+        prize.textContent = picked;
+        message.textContent = picked === "ハズレ"
+          ? "今回は残念！でも参加ありがとう♡"
+          : "おめでとう！！素敵なプレゼントをどうぞ♡";
+        result.style.display = "block";
+        void result.offsetWidth;
+        result.classList.add("celebrate");
+        remaining.textContent = String(lots.length);
+        instruction.textContent = "今回の結果はこちら！";
+
+        if (lots.length === 0) {
+          drawButton.style.display = "none";
+          done.style.display = "block";
+          resetButton.style.display = "inline-block";
+        } else {
+          drawButton.textContent = "✠　もう1回くじを引く　✠";
+          drawButton.disabled = false;
+        }
+        busy = false;
+      }, 1150);
+    }, 850);
+  };
+
+  window.resetLots = function () {
+    lots = [...originalLots];
+    busy = false;
+    remaining.textContent = "4";
+    result.style.display = "none";
+    result.classList.remove("celebrate");
+    done.style.display = "none";
+    resetButton.style.display = "none";
+    drawButton.style.display = "inline-block";
+    drawButton.disabled = false;
+    drawButton.textContent = "🎁　くじを引く";
+    gift.classList.remove("open", "drawing", "ticket-out");
+    instruction.textContent = "箱の中から運命のくじを1枚引こう！";
+  };
+})();
+</script>
+</body>
+</html>
